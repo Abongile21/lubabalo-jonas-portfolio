@@ -7,7 +7,7 @@ export const portfolioData: PortfolioData = {
     headline: 'Cybersecurity Analyst | Security Engineer | Threat Detection & Incident Response',
     location: 'Cape Town, South Africa',
     linkedIn: 'https://www.linkedin.com/in/lulo-jonas/',
-    profilePhotoUrl: 'TODO',
+    profilePhotoUrl: 'assets/luba.png',
     cvUrl: 'TODO',
     email: 'TODO',
     github: 'TODO',
@@ -99,10 +99,6 @@ export const portfolioData: PortfolioData = {
       verifyUrl: 'https://www.credly.com/badges/366879b9-3f14-4794-95b4-32c390e3330b',
     },
     { name: 'Cisco Introduction to Cybersecurity', date: 'Oct 2023' },
-  ],
-  simulations: [
-    { provider: 'Forage', date: 'Mar 2025', name: 'Tata Group Cybersecurity Analyst' },
-    { provider: 'Forage', date: 'Mar 2025', name: 'Mastercard Cybersecurity' },
   ],
   volunteering: [
     { organisation: 'ISC2 Cape Town Chapter', period: 'Jan 2025 - Present' },

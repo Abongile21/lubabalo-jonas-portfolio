@@ -41,7 +41,6 @@ export interface PortfolioData {
   skillGroups: { title: string; items: string[] }[];
   experience: Experience[];
   certifications: Certification[];
-  simulations: { provider: string; date: string; name: string }[];
   volunteering: Volunteering[];
   blogTopics: string[];
   projects: ProjectPlaceholder[];

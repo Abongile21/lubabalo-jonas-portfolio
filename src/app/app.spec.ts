@@ -17,4 +17,13 @@ describe('App', () => {
     expect(element.querySelector('app-navbar')).toBeTruthy();
     expect(element.querySelector('app-hero')).toBeTruthy();
   });
+
+  it('switches between tab panels', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    fixture.componentInstance.selectTab('skills');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('app-skills')).toBeTruthy();
+  });
 });

@@ -9,5 +9,4 @@ import { portfolioData } from '../../data/portfolio.data';
 })
 export class ExperienceComponent {
   readonly experience = portfolioData.experience;
-  readonly simulations = portfolioData.simulations;
 }

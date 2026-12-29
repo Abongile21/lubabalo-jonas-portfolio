@@ -1,9 +1,9 @@
 <header class="site-header">
   <nav class="container" aria-label="Primary navigation">
-    <a class="brand" href="#home" (click)="closeMenu()">
+    <button class="brand" type="button" (click)="selectTab('home')">
       <span class="brand-mark" aria-hidden="true">LJ</span>
       <span>cyber simplified</span>
-    </a>
+    </button>
     <button
       class="menu-toggle"
       type="button"
@@ -14,12 +14,20 @@
     >
       <span></span><span></span><span></span>
     </button>
-    <div id="primary-links" class="nav-links" [class.open]="menuOpen()">
-      <a href="#about" (click)="closeMenu()">About</a>
-      <a href="#skills" (click)="closeMenu()">Skills</a>
-      <a href="#experience" (click)="closeMenu()">Experience</a>
-      <a href="#certifications" (click)="closeMenu()">Credentials</a>
-      <a href="#contact" (click)="closeMenu()">Contact</a>
+    <div id="primary-links" class="nav-links" [class.open]="menuOpen()" role="tablist" aria-label="Portfolio sections">
+      @for (tab of tabs; track tab.id) {
+        <button
+          [id]="'tab-' + tab.id"
+          type="button"
+          role="tab"
+          [class.active]="activeTab() === tab.id"
+          [attr.aria-selected]="activeTab() === tab.id"
+          [attr.aria-controls]="'panel-' + tab.id"
+          (click)="selectTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
       <button
         class="theme-toggle"
         type="button"

@@ -6,11 +6,11 @@ describe('NavbarComponent', () => {
     await TestBed.configureTestingModule({ imports: [NavbarComponent] }).compileComponents();
   });
 
-  it('creates and renders navigation links', () => {
+  it('creates and renders navigation tabs', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
     expect(fixture.componentInstance).toBeTruthy();
-    expect((fixture.nativeElement as HTMLElement).querySelector('a[href="#about"]')).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role="tab"]')).toBeTruthy();
   });
 
   it('opens and closes the mobile menu', () => {
@@ -19,8 +19,18 @@ describe('NavbarComponent', () => {
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    (fixture.nativeElement.querySelector('a[href="#about"]') as HTMLAnchorElement).click();
+    const aboutTab = fixture.nativeElement.querySelector('#tab-about') as HTMLButtonElement;
+    aboutTab.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('emits the selected tab', () => {
+    const fixture = TestBed.createComponent(NavbarComponent);
+    fixture.detectChanges();
+    let selected = '';
+    fixture.componentInstance.tabChange.subscribe((tab) => (selected = tab));
+    (fixture.nativeElement.querySelector('#tab-skills') as HTMLButtonElement).click();
+    expect(selected).toBe('skills');
   });
 });

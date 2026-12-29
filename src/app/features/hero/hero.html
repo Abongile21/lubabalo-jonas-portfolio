@@ -2,52 +2,73 @@
   <div class="grid-overlay" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="status"><span></span> Available for cybersecurity opportunities</p>
-      <h1 id="hero-title">{{ profile.name }}</h1>
+      <div class="identity">
+        <p class="status"><span></span> Open to cybersecurity opportunities</p>
+        <p class="brand">{{ profile.brand }}</p>
+      </div>
+      <h1 id="hero-title">
+        <span>Lubabalo</span>
+        <span class="surname">Jonas<span class="cursor">_</span></span>
+      </h1>
       <p class="headline">{{ profile.headline }}</p>
-      <p class="location">{{ profile.location }}</p>
+      <div class="location">
+        <span aria-hidden="true">⌖</span>
+        {{ profile.location }}
+        <b>UTC+2</b>
+      </div>
       <div class="hero-actions">
-        <a class="button primary" href="#contact">Get in touch</a>
-        <a class="button secondary" [href]="profile.cvUrl">Download CV <span aria-hidden="true">↓</span></a>
+        <button class="button primary" type="button" (click)="tabChange.emit('contact')">
+          <span>01</span> Initiate contact
+        </button>
+        <a class="button secondary" [href]="profile.cvUrl">
+          <span>02</span> Download CV <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <a class="linkedin" [href]="profile.linkedIn" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a class="linkedin" [href]="profile.linkedIn" target="_blank" rel="noreferrer">
+        <span>NETWORK</span> LinkedIn ↗
+      </a>
     </div>
-    <div class="hero-visual" aria-label="Cybersecurity line graph illustration">
-      <div class="profile-ring">
-        @if (profile.profilePhotoUrl && profile.profilePhotoUrl !== 'TODO') {
-          <img [src]="profile.profilePhotoUrl" [alt]="profile.name" />
-        } @else {
-          <div class="photo-placeholder" role="img" aria-label="TODO: add Lubabalo Jonas profile photo">
-            LJ
-            <span>TODO: profile photo</span>
+    <div class="hero-visual" aria-label="Cybersecurity analyst monitoring console">
+      <div class="console-frame">
+        <div class="console-top">
+          <span>ACTIVE MONITOR</span>
+          <span class="live"><i></i> LIVE</span>
+        </div>
+        <div class="radar">
+          <div class="radar-ring ring-a"></div>
+          <div class="radar-ring ring-b"></div>
+          <div class="radar-ring ring-c"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-center"></div>
+          <i class="blip blip-a"></i>
+          <i class="blip blip-b"></i>
+          <i class="blip blip-c"></i>
+        </div>
+        <div class="profile-chip">
+          @if (profile.profilePhotoUrl && profile.profilePhotoUrl !== 'TODO') {
+            <img [src]="profile.profilePhotoUrl" [alt]="profile.name" />
+          } @else {
+            <div class="photo-placeholder" role="img" aria-label="Lubabalo Jonas profile photo">LJ</div>
+          }
+          <div>
+            <small>CYBERSECURITY ANALYST</small>
+            <strong>{{ profile.name }}</strong>
+            <em>LJ-001</em>
           </div>
-        }
+        </div>
+        <div class="console-readout">
+          <span>THREAT SURFACE</span>
+          <strong>WATCHING</strong>
+          <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
       </div>
-      <svg class="graph" viewBox="0 0 620 390" role="img" aria-label="Animated security monitoring line graph">
-        <defs>
-          <linearGradient id="graph-gradient" x1="0" x2="1">
-            <stop stop-color="#4F74E3" />
-            <stop offset="1" stop-color="#38D6E8" />
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-        <g class="graph-grid">
-          <path d="M20 70H600M20 140H600M20 210H600M20 280H600M20 350H600" />
-          <path d="M70 30V370M160 30V370M250 30V370M340 30V370M430 30V370M520 30V370" />
-        </g>
-        <path class="graph-line" d="M25 305L80 275L135 292L195 198L245 226L295 128L350 168L405 92L460 118L515 55L590 82" />
-        <g class="pulse-node" filter="url(#glow)">
-          <circle cx="405" cy="92" r="17" />
-          <circle cx="405" cy="92" r="7" />
-        </g>
-      </svg>
-      <div class="signal-card">
-        <span class="signal-label">SECURITY SIGNAL</span>
-        <strong>Threats detected <b>· monitored</b></strong>
-      </div>
+      <div class="tag tag-top">SIEM // ACTIVE</div>
+      <div class="tag tag-bottom">SOC / DETECT / RESPOND</div>
     </div>
+  </div>
+  <div class="hero-index" aria-hidden="true">
+    <span>SECURITY OPERATIONS</span>
+    <i></i>
+    <span>001</span>
   </div>
 </section>

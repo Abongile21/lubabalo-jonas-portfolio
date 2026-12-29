@@ -6,11 +6,11 @@ describe('ExperienceComponent', () => {
     await TestBed.configureTestingModule({ imports: [ExperienceComponent] }).compileComponents();
   });
 
-  it('renders experience and simulations', () => {
+  it('renders experience', () => {
     const fixture = TestBed.createComponent(ExperienceComponent);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Technical Support Analyst');
-    expect(element.textContent).toContain('Mastercard Cybersecurity');
+    expect(element.textContent).not.toContain('Job simulations');
   });
 });

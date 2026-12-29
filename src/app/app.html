@@ -1,40 +1,32 @@
-<app-navbar />
-<main>
-  <app-hero />
-  @defer (on viewport) {
-    <app-about />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-skills />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-experience />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-certifications />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-volunteering />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-blog-topics />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
-  }
-  @defer (on viewport) {
-    <app-contact />
-  } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
+<app-navbar [activeTab]="activeTab()" (tabChange)="selectTab($event)" />
+<main id="tab-content" role="tabpanel" [attr.aria-labelledby]="'tab-' + activeTab()">
+  @switch (activeTab()) {
+    @case ('home') {
+      <div id="panel-home">
+        <app-hero (tabChange)="selectTab($event)" />
+      </div>
+    }
+    @case ('about') {
+      @defer (on immediate) { <div id="panel-about"><app-about /></div> }
+    }
+    @case ('skills') {
+      @defer (on immediate) { <div id="panel-skills"><app-skills /></div> }
+    }
+    @case ('experience') {
+      @defer (on immediate) { <div id="panel-experience"><app-experience /></div> }
+    }
+    @case ('certifications') {
+      @defer (on immediate) { <div id="panel-certifications"><app-certifications /></div> }
+    }
+    @case ('volunteering') {
+      @defer (on immediate) { <div id="panel-volunteering"><app-volunteering /></div> }
+    }
+    @case ('blog') {
+      @defer (on immediate) { <div id="panel-blog"><app-blog-topics /></div> }
+    }
+    @case ('contact') {
+      @defer (on immediate) { <div id="panel-contact"><app-contact /></div> }
+    }
   }
 </main>
 <app-footer />

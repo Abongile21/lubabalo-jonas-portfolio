@@ -26,7 +26,10 @@ export class ThemeService {
   }
 
   private applyTheme(theme: Theme): void {
-    this.document.documentElement.dataset['theme'] = theme;
+    const root = this.document.documentElement;
+    if (root?.dataset) {
+      root.dataset['theme'] = theme;
+    }
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('portfolio-theme', theme);
     }

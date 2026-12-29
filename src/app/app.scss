@@ -4,6 +4,13 @@
   overflow-x: hidden;
 }
 
-.section-placeholder {
-  min-height: 18rem;
+main {
+  min-height: 100vh;
+  padding-top: 4.75rem;
+  animation: panel-enter 320ms ease-out;
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

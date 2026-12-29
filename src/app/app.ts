@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NavbarComponent } from './features/navbar/navbar';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { NavbarComponent, PortfolioTab } from './features/navbar/navbar';
 import { HeroComponent } from './features/hero/hero';
 import { AboutComponent } from './features/about/about';
 import { SkillsComponent } from './features/skills/skills';
@@ -28,4 +29,41 @@ import { FooterComponent } from './features/footer/footer';
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  private readonly platformId = inject(PLATFORM_ID);
+  readonly activeTab = signal<PortfolioTab>('home');
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.restoreTabFromHash();
+      window.addEventListener('hashchange', () => this.restoreTabFromHash());
+    }
+  }
+
+  selectTab(tab: PortfolioTab): void {
+    this.activeTab.set(tab);
+
+    if (isPlatformBrowser(this.platformId)) {
+      const url = `${window.location.pathname}${window.location.search}#${tab}`;
+      window.history.replaceState(null, '', url);
+    }
+  }
+
+  private restoreTabFromHash(): void {
+    const tab = window.location.hash.slice(1);
+    const validTabs: PortfolioTab[] = [
+      'home',
+      'about',
+      'skills',
+      'experience',
+      'certifications',
+      'volunteering',
+      'blog',
+      'contact',
+    ];
+
+    if (validTabs.includes(tab as PortfolioTab)) {
+      this.activeTab.set(tab as PortfolioTab);
+    }
+  }
+}

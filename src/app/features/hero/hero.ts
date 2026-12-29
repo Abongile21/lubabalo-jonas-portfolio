@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { portfolioData } from '../../data/portfolio.data';
 
 @Component({
@@ -9,4 +9,5 @@ import { portfolioData } from '../../data/portfolio.data';
 })
 export class HeroComponent {
   readonly profile = portfolioData.profile;
+  readonly tabChange = output<'contact'>();
 }
