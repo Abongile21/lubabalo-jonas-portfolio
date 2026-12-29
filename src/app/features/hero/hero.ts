@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, output } from '@angular/core';
-import { portfolioData } from '../../data/portfolio.data';
+import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-hero',
@@ -8,6 +8,7 @@ import { portfolioData } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroComponent {
-  readonly profile = portfolioData.profile;
+  private readonly portfolioData = inject(PortfolioDataService);
+  readonly profile = this.portfolioData.data.profile;
   readonly tabChange = output<'contact'>();
 }

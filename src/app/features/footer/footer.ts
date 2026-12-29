@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { portfolioData } from '../../data/portfolio.data';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-footer',
@@ -8,6 +8,6 @@ import { portfolioData } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
-  readonly profile = portfolioData.profile;
+  readonly profile = inject(PortfolioDataService).data.profile;
   readonly year = new Date().getFullYear();
 }

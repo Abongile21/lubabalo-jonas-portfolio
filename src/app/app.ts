@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { NavbarComponent, PortfolioTab } from './features/navbar/navbar';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NavbarComponent } from './features/navbar/navbar';
 import { HeroComponent } from './features/hero/hero';
 import { AboutComponent } from './features/about/about';
 import { SkillsComponent } from './features/skills/skills';
@@ -10,6 +9,7 @@ import { VolunteeringComponent } from './features/volunteering/volunteering';
 import { BlogTopicsComponent } from './features/blog-topics/blog-topics';
 import { ContactComponent } from './features/contact/contact';
 import { FooterComponent } from './features/footer/footer';
+import { PortfolioNavigationService, PortfolioTab } from './core/services/portfolio-navigation.service';
 
 @Component({
   selector: 'app-root',
@@ -30,40 +30,10 @@ import { FooterComponent } from './features/footer/footer';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  private readonly platformId = inject(PLATFORM_ID);
-  readonly activeTab = signal<PortfolioTab>('home');
-
-  constructor() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.restoreTabFromHash();
-      window.addEventListener('hashchange', () => this.restoreTabFromHash());
-    }
-  }
+  private readonly navigation = inject(PortfolioNavigationService);
+  readonly activeTab = this.navigation.activeTab;
 
   selectTab(tab: PortfolioTab): void {
-    this.activeTab.set(tab);
-
-    if (isPlatformBrowser(this.platformId)) {
-      const url = `${window.location.pathname}${window.location.search}#${tab}`;
-      window.history.replaceState(null, '', url);
-    }
-  }
-
-  private restoreTabFromHash(): void {
-    const tab = window.location.hash.slice(1);
-    const validTabs: PortfolioTab[] = [
-      'home',
-      'about',
-      'skills',
-      'experience',
-      'certifications',
-      'volunteering',
-      'blog',
-      'contact',
-    ];
-
-    if (validTabs.includes(tab as PortfolioTab)) {
-      this.activeTab.set(tab as PortfolioTab);
-    }
+    this.navigation.selectTab(tab);
   }
 }

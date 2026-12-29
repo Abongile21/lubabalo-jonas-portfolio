@@ -1,15 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { ThemeService } from '../../core/services/theme.service';
-
-export type PortfolioTab =
-  | 'home'
-  | 'about'
-  | 'skills'
-  | 'experience'
-  | 'certifications'
-  | 'volunteering'
-  | 'blog'
-  | 'contact';
+import { PortfolioTab } from '../../core/services/portfolio-navigation.service';
 
 @Component({
   selector: 'app-navbar',

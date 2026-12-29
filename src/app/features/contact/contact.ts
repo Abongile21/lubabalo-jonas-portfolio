@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { portfolioData } from '../../data/portfolio.data';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { EmailService } from '../../core/services/email.service';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-contact',
@@ -8,12 +9,14 @@ import { portfolioData } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent {
-  readonly profile = portfolioData.profile;
-  readonly projects = portfolioData.projects;
-  readonly education = portfolioData.education;
-  readonly emailDraft =
-    `mailto:${portfolioData.profile.email}?subject=${encodeURIComponent('Cybersecurity opportunity')}` +
-    `&body=${encodeURIComponent(
-      'Hi Lubabalo,\n\nI would like to discuss a cybersecurity opportunity with you.\n\nBest regards,'
-    )}`;
+  private readonly emailService = inject(EmailService);
+  private readonly portfolioData = inject(PortfolioDataService).data;
+  readonly profile = this.portfolioData.profile;
+  readonly projects = this.portfolioData.projects;
+  readonly education = this.portfolioData.education;
+  readonly gmailDraft = this.emailService.createGmailComposeUrl({
+    to: this.portfolioData.profile.email ?? '',
+    subject: 'Cybersecurity opportunity',
+    body: 'Hi Lubabalo,\n\nI would like to discuss a cybersecurity opportunity with you.\n\nBest regards,',
+  });
 }

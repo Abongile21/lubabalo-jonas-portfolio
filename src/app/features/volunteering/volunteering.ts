@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { portfolioData } from '../../data/portfolio.data';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-volunteering',
@@ -8,5 +8,5 @@ import { portfolioData } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VolunteeringComponent {
-  readonly volunteering = portfolioData.volunteering;
+  readonly volunteering = inject(PortfolioDataService).data.volunteering;
 }

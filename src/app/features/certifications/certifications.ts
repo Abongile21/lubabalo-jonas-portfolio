@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { portfolioData } from '../../data/portfolio.data';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-certifications',
@@ -8,5 +8,5 @@ import { portfolioData } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CertificationsComponent {
-  readonly certifications = portfolioData.certifications;
+  readonly certifications = inject(PortfolioDataService).data.certifications;
 }
