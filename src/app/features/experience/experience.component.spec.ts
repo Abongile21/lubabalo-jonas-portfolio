@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ExperienceComponent } from './experience';
+import { ExperienceComponent } from './experience.component';
 
 describe('ExperienceComponent', () => {
   beforeEach(async () => {

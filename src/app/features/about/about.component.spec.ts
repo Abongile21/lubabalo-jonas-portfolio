@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { AboutComponent } from './about';
+import { AboutComponent } from './about.component';
 
 describe('AboutComponent', () => {
   beforeEach(async () => {

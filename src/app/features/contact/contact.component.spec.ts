@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ContactComponent } from './contact';
+import { ContactComponent } from './contact.component';
 
 describe('ContactComponent', () => {
   beforeEach(async () => {

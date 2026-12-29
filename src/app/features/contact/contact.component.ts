@@ -4,8 +4,8 @@ import { PortfolioDataService } from '../../core/services/portfolio-data.service
 
 @Component({
   selector: 'app-contact',
-  templateUrl: './contact.html',
-  styleUrl: './contact.scss',
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent {

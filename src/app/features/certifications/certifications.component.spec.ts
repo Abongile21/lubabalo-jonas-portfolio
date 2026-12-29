@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { CertificationsComponent } from './certifications';
+import { CertificationsComponent } from './certifications.component';
 
 describe('CertificationsComponent', () => {
   beforeEach(async () => {

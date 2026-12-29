@@ -3,8 +3,8 @@ import { PortfolioDataService } from '../../core/services/portfolio-data.service
 
 @Component({
   selector: 'app-footer',
-  templateUrl: './footer.html',
-  styleUrl: './footer.scss',
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {

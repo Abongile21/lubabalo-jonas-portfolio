@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
-  selector: 'app-volunteering',
-  templateUrl: './volunteering.html',
-  styleUrl: './volunteering.scss',
+  selector: 'app-about',
+  templateUrl: './about.component.html',
+  styleUrl: './about.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VolunteeringComponent {
-  readonly volunteering = inject(PortfolioDataService).data.volunteering;
+export class AboutComponent {
+  readonly data = inject(PortfolioDataService).data;
 }

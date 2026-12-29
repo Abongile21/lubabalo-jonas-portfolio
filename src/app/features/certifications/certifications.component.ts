@@ -3,8 +3,8 @@ import { PortfolioDataService } from '../../core/services/portfolio-data.service
 
 @Component({
   selector: 'app-certifications',
-  templateUrl: './certifications.html',
-  styleUrl: './certifications.scss',
+  templateUrl: './certifications.component.html',
+  styleUrl: './certifications.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CertificationsComponent {

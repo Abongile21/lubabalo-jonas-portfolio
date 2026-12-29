@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { VolunteeringComponent } from './volunteering';
+import { VolunteeringComponent } from './volunteering.component';
 
 describe('VolunteeringComponent', () => {
   beforeEach(async () => {

@@ -3,8 +3,8 @@ import { PortfolioDataService } from '../../core/services/portfolio-data.service
 
 @Component({
   selector: 'app-hero',
-  templateUrl: './hero.html',
-  styleUrl: './hero.scss',
+  templateUrl: './hero.component.html',
+  styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroComponent {
