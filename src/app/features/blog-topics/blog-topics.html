@@ -1,0 +1,14 @@
+<section id="blog" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">06 / Writing</p>
+      <h2 id="blog-title">Ideas I’m exploring.</h2>
+      <p>Future technical writing topics across risk, detection, malware and vulnerability management.</p>
+    </div>
+    <div class="topic-list">
+      @for (topic of topics; track topic) {
+        <article><span>0{{ $index + 1 }}</span><h3>{{ topic }}</h3><b aria-hidden="true">↗</b></article>
+      }
+    </div>
+  </div>
+</section>

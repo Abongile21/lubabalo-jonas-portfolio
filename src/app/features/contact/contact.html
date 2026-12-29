@@ -1,0 +1,26 @@
+<section id="contact" aria-labelledby="contact-title">
+  <div class="container contact-panel">
+    <div>
+      <p class="eyebrow">07 / Contact</p>
+      <h2 id="contact-title">Let’s strengthen your security posture.</h2>
+      <p>Open to conversations about cybersecurity, security engineering and incident response.</p>
+    </div>
+    <div class="contact-actions">
+      @if (profile.email && profile.email !== 'TODO') {
+        <a [href]="'mailto:' + profile.email">Email Lubabalo ↗</a>
+      } @else {
+        <p class="placeholder">TODO: add email</p>
+      }
+      <a [href]="profile.linkedIn" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      @if (profile.github && profile.github !== 'TODO') {
+        <a [href]="profile.github" target="_blank" rel="noreferrer">GitHub ↗</a>
+      } @else {
+        <p class="placeholder">TODO: add GitHub</p>
+      }
+    </div>
+  </div>
+  <div class="container placeholders">
+    <p><strong>Projects</strong> TODO: add projects — {{ projects[0].description }}</p>
+    <p><strong>Education</strong> TODO: {{ education }}</p>
+  </div>
+</section>

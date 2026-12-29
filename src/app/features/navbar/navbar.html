@@ -1,0 +1,33 @@
+<header class="site-header">
+  <nav class="container" aria-label="Primary navigation">
+    <a class="brand" href="#home" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">LJ</span>
+      <span>cyber simplified</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-links"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <div id="primary-links" class="nav-links" [class.open]="menuOpen()">
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#skills" (click)="closeMenu()">Skills</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#certifications" (click)="closeMenu()">Credentials</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+      <button
+        class="theme-toggle"
+        type="button"
+        [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="themeService.toggle()"
+      >
+        {{ themeService.theme() === 'dark' ? '☀' : '☾' }}
+      </button>
+    </div>
+  </nav>
+</header>

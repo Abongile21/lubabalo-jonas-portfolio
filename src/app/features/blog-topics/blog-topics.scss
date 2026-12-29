@@ -1,0 +1,6 @@
+section { padding: 8rem 0; }
+.topic-list { border-top: 1px solid var(--border); }
+article { display: grid; grid-template-columns: 70px 1fr auto; gap: 1.5rem; padding: 1.5rem 0; align-items: center; border-bottom: 1px solid var(--border); }
+span { color: var(--accent); font-family: ui-monospace, monospace; font-size: .75rem; }
+h3 { margin: 0; font-size: clamp(1.15rem, 3vw, 2rem); }
+b { color: var(--muted); font-size: 1.5rem; }

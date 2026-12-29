@@ -1,0 +1,53 @@
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="status"><span></span> Available for cybersecurity opportunities</p>
+      <h1 id="hero-title">{{ profile.name }}</h1>
+      <p class="headline">{{ profile.headline }}</p>
+      <p class="location">{{ profile.location }}</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#contact">Get in touch</a>
+        <a class="button secondary" [href]="profile.cvUrl">Download CV <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="linkedin" [href]="profile.linkedIn" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    </div>
+    <div class="hero-visual" aria-label="Cybersecurity line graph illustration">
+      <div class="profile-ring">
+        @if (profile.profilePhotoUrl && profile.profilePhotoUrl !== 'TODO') {
+          <img [src]="profile.profilePhotoUrl" [alt]="profile.name" />
+        } @else {
+          <div class="photo-placeholder" role="img" aria-label="TODO: add Lubabalo Jonas profile photo">
+            LJ
+            <span>TODO: profile photo</span>
+          </div>
+        }
+      </div>
+      <svg class="graph" viewBox="0 0 620 390" role="img" aria-label="Animated security monitoring line graph">
+        <defs>
+          <linearGradient id="graph-gradient" x1="0" x2="1">
+            <stop stop-color="#4F74E3" />
+            <stop offset="1" stop-color="#38D6E8" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <g class="graph-grid">
+          <path d="M20 70H600M20 140H600M20 210H600M20 280H600M20 350H600" />
+          <path d="M70 30V370M160 30V370M250 30V370M340 30V370M430 30V370M520 30V370" />
+        </g>
+        <path class="graph-line" d="M25 305L80 275L135 292L195 198L245 226L295 128L350 168L405 92L460 118L515 55L590 82" />
+        <g class="pulse-node" filter="url(#glow)">
+          <circle cx="405" cy="92" r="17" />
+          <circle cx="405" cy="92" r="7" />
+        </g>
+      </svg>
+      <div class="signal-card">
+        <span class="signal-label">SECURITY SIGNAL</span>
+        <strong>Threats detected <b>· monitored</b></strong>
+      </div>
+    </div>
+  </div>
+</section>

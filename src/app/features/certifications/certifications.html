@@ -1,0 +1,21 @@
+<section id="certifications" aria-labelledby="certifications-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">04 / Credentials</p>
+      <h2 id="certifications-title">Validated security knowledge.</h2>
+    </div>
+    <div class="credential-grid">
+      @for (credential of certifications; track credential.name) {
+        <article>
+          <span>{{ credential.date }}</span>
+          <h3>{{ credential.name }}</h3>
+          @if (credential.verifyUrl) {
+            <a [href]="credential.verifyUrl" target="_blank" rel="noreferrer">Verify credential ↗</a>
+          } @else {
+            <p>Credential details</p>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section id="volunteering" aria-labelledby="volunteering-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">05 / Community</p>
+      <h2 id="volunteering-title">Giving back to the security community.</h2>
+    </div>
+    <div class="community-list">
+      @for (item of volunteering; track item.organisation) {
+        <article>
+          <span>{{ item.period }}</span>
+          <h3>{{ item.organisation }}</h3>
+          @if (item.contribution) { <p>{{ item.contribution }}</p> }
+        </article>
+      }
+    </div>
+  </div>
+</section>

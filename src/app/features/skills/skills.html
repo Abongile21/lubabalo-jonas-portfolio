@@ -1,0 +1,21 @@
+<section id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">02 / Capabilities</p>
+      <h2 id="skills-title">Built for the full security workflow.</h2>
+    </div>
+    <div class="skills-grid">
+      @for (group of groups; track group.title) {
+        <article>
+          <span class="index">0{{ $index + 1 }}</span>
+          <h3>{{ group.title }}</h3>
+          <ul>
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

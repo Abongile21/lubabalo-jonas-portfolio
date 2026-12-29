@@ -1,0 +1,30 @@
+<section id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">03 / Experience</p>
+      <h2 id="experience-title">Practical support. Security-first outcomes.</h2>
+    </div>
+    <div class="timeline">
+      @for (job of experience; track job.role) {
+        <article>
+          <time>{{ job.period }}</time>
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p>{{ job.organisation }}</p>
+            @if (job.details.length) {
+              <ul>
+                @for (detail of job.details; track detail) { <li>{{ detail }}</li> }
+              </ul>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <div class="simulations">
+      <h3>Job simulations</h3>
+      @for (simulation of simulations; track simulation.name) {
+        <div><span>{{ simulation.provider }} · {{ simulation.date }}</span><strong>{{ simulation.name }}</strong></div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,235 @@
+.hero {
+  min-height: 100svh;
+  display: grid;
+  padding: 8.5rem 0 5.5rem;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.grid-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  span {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: #45d49c;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(69, 212, 156, 0.12);
+  }
+}
+
+h1 {
+  margin: 1.1rem 0 0.8rem;
+  font-size: clamp(3.4rem, 8vw, 7.2rem);
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+}
+
+.headline {
+  max-width: 720px;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.location {
+  margin: 1.25rem 0 0;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: none;
+  border-radius: 0.35rem;
+
+  &.primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  &.secondary {
+    background: var(--surface);
+  }
+}
+
+.linkedin {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-underline-offset: 0.25rem;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 480px;
+}
+
+.profile-ring {
+  position: absolute;
+  z-index: 2;
+  top: 1.5rem;
+  right: 2.5rem;
+  width: 180px;
+  height: 180px;
+  padding: 7px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 50px color-mix(in srgb, var(--accent), transparent 72%);
+
+  img,
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.photo-placeholder {
+  display: grid;
+  place-content: center;
+  background: linear-gradient(145deg, var(--surface), var(--primary));
+  color: #fff;
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-align: center;
+
+  span {
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+}
+
+.graph {
+  position: absolute;
+  inset: 7rem 0 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.graph-grid {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.graph-line {
+  fill: none;
+  stroke: url(#graph-gradient);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  animation: draw-line 2.2s ease forwards;
+}
+
+.pulse-node circle:first-child {
+  fill: color-mix(in srgb, var(--accent), transparent 78%);
+  transform-origin: 405px 92px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.pulse-node circle:last-child {
+  fill: var(--accent);
+}
+
+.signal-card {
+  position: absolute;
+  z-index: 3;
+  right: 1.5rem;
+  bottom: 2.5rem;
+  width: 245px;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface), transparent 8%);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+
+  span {
+    display: block;
+    color: var(--accent);
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+  }
+
+  strong {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+
+    b {
+      color: var(--muted);
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.25; transform: scale(1.55); }
+}
+
+@media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 410px;
+  }
+}
