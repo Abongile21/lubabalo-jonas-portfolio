@@ -11,4 +11,9 @@ export class ContactComponent {
   readonly profile = portfolioData.profile;
   readonly projects = portfolioData.projects;
   readonly education = portfolioData.education;
+  readonly emailDraft =
+    `mailto:${portfolioData.profile.email}?subject=${encodeURIComponent('Cybersecurity opportunity')}` +
+    `&body=${encodeURIComponent(
+      'Hi Lubabalo,\n\nI would like to discuss a cybersecurity opportunity with you.\n\nBest regards,'
+    )}`;
 }
