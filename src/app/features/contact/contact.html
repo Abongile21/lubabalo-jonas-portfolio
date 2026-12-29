@@ -7,9 +7,7 @@
     </div>
     <div class="contact-actions">
       @if (profile.email && profile.email !== 'TODO') {
-        <a [href]="'mailto:' + profile.email">Email Lubabalo ↗</a>
-      } @else {
-        <p class="placeholder">TODO: add email</p>
+        <a [href]="'mailto:' + profile.email">{{ profile.email }} ↗</a>
       }
       <a [href]="profile.linkedIn" target="_blank" rel="noreferrer">LinkedIn ↗</a>
       @if (profile.github && profile.github !== 'TODO') {

@@ -9,7 +9,7 @@ export const portfolioData: PortfolioData = {
     linkedIn: 'https://www.linkedin.com/in/lulo-jonas/',
     profilePhotoUrl: 'assets/luba.png',
     cvUrl: 'TODO',
-    email: 'TODO',
+    email: 'lubsjonas@gmail.com',
     github: 'TODO',
   },
   about:
